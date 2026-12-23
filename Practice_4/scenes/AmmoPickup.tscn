@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dckaxy8n32uip"]
+
+[ext_resource type="Script" uid="uid://lwdoyaqa76ih" path="res://objects/AmmoPickup.cs" id="1_qlyxo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_omttb"]
+radius = 0.1640625
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b41iy"]
+albedo_color = Color(0.15292847, 0.73945147, 0.8511312, 1)
+emission_enabled = true
+emission = Color(0.14530876, 0.7750276, 0.94439894, 1)
+emission_energy_multiplier = 12.06
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rwhe3"]
+material = SubResource("StandardMaterial3D_b41iy")
+
+[node name="AmmoPickup" type="Area3D" unique_id=1872621944]
+script = ExtResource("1_qlyxo")
+metadata/_custom_type_script = "uid://lwdoyaqa76ih"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=284093032]
+transform = Transform3D(-1.3113416e-07, 3, 0, -3, -1.3113416e-07, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_omttb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=541419288]
+transform = Transform3D(-3.934025e-09, 0.09, 0, -0.09, -3.934025e-09, 0, 0, 0, 0.09, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_rwhe3")

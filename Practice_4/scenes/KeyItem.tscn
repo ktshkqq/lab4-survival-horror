@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bdak7g4j7nx1u"]
+
+[ext_resource type="Script" uid="uid://nxp00hlumn1l" path="res://objects/KeyItem.cs" id="1_gslri"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rwhe3"]
+radius = 0.1640625
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b41iy"]
+albedo_color = Color(0.9098039, 0.7647059, 0.1254902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rwhe3"]
+material = SubResource("StandardMaterial3D_b41iy")
+size = Vector3(0.3, 0.05, 0.05)
+
+[node name="KeyItem" type="Area3D" unique_id=635015922]
+script = ExtResource("1_gslri")
+metadata/_custom_type_script = "uid://nxp00hlumn1l"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1261570156]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_rwhe3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1003449890]
+mesh = SubResource("BoxMesh_rwhe3")

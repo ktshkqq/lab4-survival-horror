@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://s08bb4v2rxbx"]
+
+[ext_resource type="PackedScene" uid="uid://dk8sjpramb35w" path="res://scenes/Ghost_Halloween_Free_Full.glb" id="1_bo3t2"]
+
+[node name="Sketchfab_Scene" unique_id=1233022009 instance=ExtResource("1_bo3t2")]

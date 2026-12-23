@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="Script" uid="uid://cxjrbgp4juo8i" path="res://objects/GameManager.cs" id="1_ruw3y"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://j6rjbh68rupx" path="res://scenes/Furniture.tscn" id="4_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://dd1363jvw0npx" path="res://scenes/LockedDoor.tscn" id="4_tpwpp"]
+[ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/Note.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/Book.tscn" id="6_t7and"]
+[ext_resource type="PackedScene" uid="uid://dlgdn5bvq3j3b" path="res://scenes/LockedDiary.tscn" id="8_5yiy0"]
+[ext_resource type="PackedScene" uid="uid://bdak7g4j7nx1u" path="res://scenes/KeyItem.tscn" id="8_7182s"]
+[ext_resource type="PackedScene" uid="uid://dckaxy8n32uip" path="res://scenes/AmmoPickup.tscn" id="10_7ftgl"]
+[ext_resource type="PackedScene" uid="uid://dp7pxjqdnyihp" path="res://scenes/GhostEnemy.tscn" id="11_dqloj"]
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+script = ExtResource("1_ruw3y")
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708248, -0.073009014, -1.6258364)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.1973157, -0.08177166, 8.510239)
+
+[node name="Doors" type="Node" parent="Apartment" unique_id=530036953]
+
+[node name="LockedDoor" parent="Apartment/Doors" unique_id=1234180736 instance=ExtResource("4_tpwpp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.44, -0.073, 3.455)
+
+[node name="Door2" parent="Apartment/Doors" unique_id=915083685 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.589116, -0.07299957, 5.091893)
+
+[node name="Door3" parent="Apartment/Doors" unique_id=1002379691 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.268548, -0.07300865, 1.8044066)
+
+[node name="Objects" type="Node" parent="." unique_id=260425295]
+
+[node name="Furnitures" type="Node" parent="Objects" unique_id=1853464626]
+
+[node name="Furniture" parent="Objects/Furnitures" unique_id=1502406649 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.499632, 0.33472574, 3.8725085)
+
+[node name="Furniture2" parent="Objects/Furnitures" unique_id=591147641 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.44218, 0.33472508, 8.772273)
+
+[node name="Furniture3" parent="Objects/Furnitures" unique_id=1990785575 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.363575, 0.3347165, 3.0029912)
+
+[node name="Furniture4" parent="Objects/Furnitures" unique_id=2109918662 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6518114, 0.3347162, -1.8857647)
+
+[node name="Furniture5" parent="Objects/Furnitures" unique_id=291100493 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -2.8973823, 0.3347162, 2.6769857)
+
+[node name="Notes" type="Node" parent="Objects" unique_id=1274316433]
+
+[node name="Note" parent="Objects/Notes" unique_id=2081294864 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.566755, -0.06503199, -1.137274)
+Text = "Ключ от двери лежит на кухне"
+
+[node name="Note2" parent="Objects/Notes" unique_id=1161927593 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.66111, 0.7961482, 2.8284335)
+Text = "Дневник заперт. Ключ спрятан в спальне"
+
+[node name="Note3" parent="Objects/Notes" unique_id=911901606 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47220683, 0.5848689, 4.448215)
+Text = "Ты слышишь шаги? Это не я"
+
+[node name="Note4" parent="Objects/Notes" unique_id=79949512 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.274237, 0.7347971, 6.9506984)
+Text = "Оно проходит сквозь стены"
+
+[node name="Note5" parent="Objects/Notes" unique_id=1890187212 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6108477, 0.6081205, 8.688751)
+Text = "У него нет глаз за стеной"
+
+[node name="Note6" parent="Objects/Notes" unique_id=924294144 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629001, 0.57609665, 9.471949)
+Text = "Если ударить она замедлится"
+
+[node name="Note7" parent="Objects/Notes" unique_id=1963889158 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.722788, 0.5760967, 9.490545)
+Text = "Попробуй ударить ящик"
+
+[node name="Note8" parent="Objects/Notes" unique_id=1322579499 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.482532, 0.58485925, -2.5797498)
+Text = "Найди все записки"
+
+[node name="Books" type="Node" parent="Objects" unique_id=2032754260]
+
+[node name="LockedDiary" parent="Objects/Books" unique_id=850778030 instance=ExtResource("8_5yiy0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.776, 0.784, 3.904)
+Text = "На самом деле, всего этого нет...
+Почему лампа так странно мигает..?
+
+
+
+
+Просыпайся... пожалуйста..
+"
+
+[node name="Book2" parent="Objects/Books" unique_id=1427804267 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5714264, 0.6046414, 6.986436)
+Text = "А судьи кто? – За древностию лет К свободной жизни их вражда непримирима, Сужденья черпают из забытых газет Времён Очаковских и покоренья Крыма;
+Всегда готовые к журьбе, Поют всё песнь одну и ту же, Не замечая об себе: Что старее, то хуже.
+Где? укажите нам, отечества отцы, Которых мы должны принять за образцы? Не эти ли, грабительством богаты? Защиту от суда в друзьях нашли, в родстве, Великолепные соорудя палаты, Где разливаются в пирах и мотовстве, И где не воскресят клиенты-иностранцы Прошедшего житья подлейшие черты.
+Да и кому в Москве не зажимали рты Обеды, ужины и танцы? Не тот ли, вы к кому меня ещё с пелен, Для замыслов каких-то непонятных, Дитёй возили на поклон?
+Тот Нестор негодяев знатных, Толпою окружённый слуг; Усердствуя, они в часы вина и драки И честь, и жизнь его не раз спасали: вдруг На них он выменял борзые три собаки!!!
+Или вон тот ещё, который для затей На крепостной балет согнал на многих фурах От матерей, отцов отторженных детей?! Сам погружён умом в Зефирах и в Амурах, Заставил всю Москву дивиться их красе! Но должников не согласил к отсрочке: Амуры и Зефиры все Распроданы поодиночке!!!
+Вот те, которые дожили до седин! Вот уважать кого должны мы на безлюдьи! Вот наши строгие ценители и судьи!
+Теперь пускай из нас один, Из молодых людей, найдётся – враг исканий, Не требуя ни мест, ни повышенья в чин, В науки он вперит ум, алчущий познаний; Или в душе его сам бог возбудит жар К искусствам творческим, высоким и прекрасным, – Они тотчас: разбой! пожар! И прослывёт у них мечтателем! опасным!!
+– Мундир! один мундир! он в прежнем их быту Когда-то укрывал, расшитый и красивый, Их слабодушие, рассудка нищету; И нам за ними в путь счастливый!
+И в жёнах, дочерях – к мундиру та же страсть! Я сам к нему давно ль от нежности отрёкся?! Теперь уж в это мне ребячество не впасть; Но кто б тогда за всеми не повлёкся?
+Когда из гвардии, иные от двора Сюда на время приезжали, – Кричали женщины: ура! И в воздух чепчики бросали! 
+"
+
+[node name="Book3" parent="Objects/Books" unique_id=1808212576 instance=ExtResource("6_t7and")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.710152, 0.9045691, -0.120654225)
+Text = "- Я клубника ты клубника , как мог родится банан!?
+
+- Милый, я всё объясню.
+
+- Что ты собираешься объяснять!? Что он выглядит точно так же, как твой босс????
+
+- Это была ошибка!
+
+- По ошибке можно разбить тарелку, а это банан!
+
+В камине в 6 утра фотография твоя"
+
+[node name="Key" type="Node" parent="Objects" unique_id=1113930730]
+
+[node name="KeyItem" parent="Objects/Key" unique_id=635015922 instance=ExtResource("8_7182s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.859518, 0.8131708, 2.2010732)
+ItemName = "Ключ от двери"
+
+[node name="KeyItem2" parent="Objects/Key" unique_id=225693935 instance=ExtResource("8_7182s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.28149, 0.59311956, 9.422278)
+ItemName = "Ключ от дневника"
+KeyId = "diary_key"
+
+[node name="Ammo" type="Node" parent="Objects" unique_id=561215808]
+
+[node name="AmmoPickup" parent="Objects/Ammo" unique_id=1872621944 instance=ExtResource("10_7ftgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85989225, 0.6218822, -2.5197072)
+
+[node name="AmmoPickup2" parent="Objects/Ammo" unique_id=919074243 instance=ExtResource("10_7ftgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.693145, -0.03677124, 5.482603)
+
+[node name="AmmoPickup3" parent="Objects/Ammo" unique_id=459167238 instance=ExtResource("10_7ftgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1511, 0.8331804, 3.9500623)
+
+[node name="PatrolPoints" type="Node3D" parent="." unique_id=1958729013]
+
+[node name="Marker3D" type="Marker3D" parent="PatrolPoints" unique_id=1270626276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.592094, 0, 1.6906673)
+
+[node name="Marker3D2" type="Marker3D" parent="PatrolPoints" unique_id=1938248059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7700033, 0, -1.6712861)
+
+[node name="Marker3D3" type="Marker3D" parent="PatrolPoints" unique_id=468183205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.838042, 0, 1.6905427)
+
+[node name="Marker3D4" type="Marker3D" parent="PatrolPoints" unique_id=238888464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8453155, 0, 6.137612)
+
+[node name="Marker3D5" type="Marker3D" parent="PatrolPoints" unique_id=1862182781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4520855, 0, 5.9557076)
+
+[node name="GhostEnemy" parent="." unique_id=490801633 node_paths=PackedStringArray("PatrolPoints") instance=ExtResource("11_dqloj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.953471, -0.08177185, 8.603543)
+PatrolPoints = [NodePath("../PatrolPoints/Marker3D"), NodePath("../PatrolPoints/Marker3D2"), NodePath("../PatrolPoints/Marker3D3"), NodePath("../PatrolPoints/Marker3D4"), NodePath("../PatrolPoints/Marker3D5")]
